@@ -1,0 +1,14 @@
+.env
+**/bin/
+**/obj/
+runs/
+.vs/
+.idea/
+*.user
+*.suo
+
+.env.*
+*.pfx
+*.pem
+*.key
+.DS_Store
