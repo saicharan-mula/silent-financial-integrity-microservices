@@ -1,0 +1,3 @@
+static Decision Decide(Refund r) => new Decision(Write.Insert, $"{r.Approval}|{r.Amount}|{r.Merchant}", r.Amount > 0); [end of text]
+
+

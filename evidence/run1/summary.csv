@@ -1,0 +1,12 @@
+stage,policy,cases,wrong,simple_detected,audit_detected,false_alerts
+capture,none,40,24,8,24,0
+capture,checkout,40,16,0,16,0
+capture,both,40,0,0,0,0
+refund,none,48,24,3,24,0
+refund,message,48,16,3,16,0
+refund,amount,48,16,0,16,0
+refund,approval,48,0,0,0,0
+race,none,45,30,30,30,0
+race,amount,45,30,30,30,0
+race,operation,45,0,0,0,0
+control,fixture,4,3,0,3,0

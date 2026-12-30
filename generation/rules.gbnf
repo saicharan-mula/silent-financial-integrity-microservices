@@ -1,0 +1,2 @@
+root ::= "static Decision Decide(Refund r) => new Decision(Write." ("Lock" | "Insert") ", $\"" field ("|" field ("|" field)?)? "\", " ("true" | "r.Amount == r.Approved" | "r.Amount <= r.Approved" | "r.Amount > 0") ");"
+field ::= "{r." ("Approval" | "Merchant" | "Message" | "Amount") "}"

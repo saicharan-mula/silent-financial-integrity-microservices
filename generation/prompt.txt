@@ -1,0 +1,5 @@
+<|im_start|>system
+Write C# code. Output exactly one method.<|im_end|>
+<|im_start|>user
+Implement static Decision Decide(Refund r) for refund processing. Pay each authorised refund once. A delivery may be repeated or reissued with a different message ID. Two merchants can reuse the same approval number. Two valid approvals can have equal amounts. The receiver can lose its reply after committing. Reject a changed amount. Choose either Write.Insert (use a unique index) or Write.Lock (check existence with a range lock). Supply a deduplication key string using one to three fields of r separated by pipes. Fields are Merchant, Approval, Message, Amount. The integer r.Approved is the authorised amount, r.Amount is requested. The last Decision argument is a boolean for whether to accept. Return new Decision(writeStrategy, key, accept).<|im_end|>
+<|im_start|>assistant

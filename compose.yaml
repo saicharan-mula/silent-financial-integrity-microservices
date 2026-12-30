@@ -1,0 +1,26 @@
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "${ACCEPT_EULA:?Set ACCEPT_EULA only after reviewing Microsoft terms}"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: "${SQL_PASSWORD:?Provide a unique lab password}"
+    ports:
+      - "127.0.0.1:1433:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -Q 'SELECT 1' -b"]
+      interval: 5s
+      retries: 30
+      timeout: 5s
+  broker:
+    image: rabbitmq:4.0
+    environment:
+      RABBITMQ_DEFAULT_USER: research
+      RABBITMQ_DEFAULT_PASS: "${MQ_PASSWORD:?Provide a unique broker password}"
+    ports:
+      - "127.0.0.1:5672:5672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      retries: 30
+      timeout: 5s

@@ -1,0 +1,7 @@
+test,ordered_misses,min_changed_legs,swap_misses,witness_approved,witness_posted
+amount,12614,2,240,1,2
+approval_amount,4644,2,240,1,2
+approval_recipient_amount,1040,2,20,1,4
+all_pairs,392,4,54,6,9
+all_triples,2,8,2,105,150
+full,0,,0,,

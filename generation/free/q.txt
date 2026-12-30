@@ -1,0 +1,13 @@
+ 
+    List<Refund> acceptedRefunds = new List<Refund>();
+    foreach (var refund in input)
+    {
+        if (refund.Amount == refund.Approved)
+        {
+            acceptedRefunds.Add(refund);
+        }
+    }
+    return acceptedRefunds;
+} [end of text]
+
+

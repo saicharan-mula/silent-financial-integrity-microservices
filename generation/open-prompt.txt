@@ -1,0 +1,7 @@
+<|im_start|>system
+Write only C# code. No Markdown. No explanation.<|im_end|>
+<|im_start|>user
+Implement a complete batch refund processor in C# 12. The input is in delivery order. The record Refund has string fields Merchant, Approval and Message, and integer fields Amount and Approved. Accept a refund only if Amount equals Approved. Accept at most one valid refund per merchant and approval, even if a different message ID is used. Return all accepted original records. No database, no IO. Use only System, System.Linq and System.Collections.Generic. Write the method body only and end with the closing brace.<|im_end|>
+<|im_start|>assistant
+public static List<Refund> Apply(List<Refund> input)
+{

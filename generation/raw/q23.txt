@@ -1,0 +1,3 @@
+static Decision Decide(Refund r) => new Decision(Write.Lock, $"{r.Approval}|{r.Merchant}|{r.Message}", r.Amount <= r.Approved); [end of text]
+
+
