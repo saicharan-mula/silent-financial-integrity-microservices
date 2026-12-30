@@ -1,0 +1,46 @@
+name: Build and check evidence
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Compile all six projects
+        run: dotnet build FinancialIntegrity.sln -c Release -m:1
+
+      - name: Check archived projections and listener independence
+        run: dotnet run --project Replay -c Release --no-build -- evidence
+
+      - name: Verify baseline experiments
+        run: dotnet run --project verify -c Release --no-build -- evidence/run1 evidence/run2
+
+      - name: Verify allocation experiment 1
+        run: dotnet run --project allocation -c Release --no-build -- check evidence/allocation1
+
+      - name: Verify allocation experiment 2
+        run: dotnet run --project allocation -c Release --no-build -- check evidence/allocation2
+
+      - name: Verify extended experiment 1
+        run: dotnet extension/bin/Release/net8.0/Extension.dll verify evidence/ext1
+
+      - name: Verify extended experiment 2
+        run: dotnet extension/bin/Release/net8.0/Extension.dll verify evidence/ext2
+
+      - name: Verify generated batch
+        run: dotnet batch/bin/Release/net8.0/Batch.dll verify evidence/batch.jsonl
+
+      - name: Verify repaired batch
+        run: dotnet batch/bin/Release/net8.0/Batch.dll verify evidence/s-repaired.jsonl repaired
